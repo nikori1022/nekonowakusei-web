@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
 import { getCollection } from 'astro:content';
 import { Image, Picture, getImage } from 'astro:assets';
 import { PHOTOS, GALLERY } from '../../photos';
@@ -26,9 +27,9 @@ const ld = cats.map((c) => ({
 }));
 ---
 <Base title="テンとムギ｜茶トラ猫の兄弟" description="北九州・小倉の保護猫施設ねこの惑星で暮らす、茶トラのオス猫「テン」と「ムギ」の紹介ページです。性格や日々の様子、動画へのリンクをまとめています。" crumbs={[{ name: 'テンとムギ', path: '/cats/' }]} jsonLd={ld} image={PHOTOS.both.src}>
+  <PageHead title="テンとムギ" label="RESIDENTS" tone="peach" icon="heart" />
   <div class="wrap">
-    <h1>テンとムギ</h1>
-    <p class="prose">ねこの惑星で暮らしているのは、茶トラのオス2匹。名前はテンとムギです。ちなみに茶トラ猫にオスが多いのは、毛色を決める遺伝子の仕組みによるもの。<a href={u('/articles/chatora-osu/')}>理由はこちらの記事で解説しています</a>。</p>
+    <p class="prose intro">ねこの惑星で暮らしているのは、茶トラのオス2匹。名前はテンとムギです。ちなみに茶トラ猫にオスが多いのは、毛色を決める遺伝子の仕組みによるもの。<a href={u('/articles/chatora-osu/')}>理由はこちらの記事で解説しています</a>。</p>
     <figure class="duo">
       <Picture src={PHOTOS.both.src} alt={PHOTOS.both.alt} widths={[480, 800, 1200]} sizes="(max-width: 420px) 100vw, 24rem" formats={['avif', 'webp']} loading="eager" fetchpriority="high" />
       <figcaption>手前がムギ、奥がテン。胸と口元が白いのがムギ、全身オレンジなのがテンです。</figcaption>
@@ -76,12 +77,14 @@ const ld = cats.map((c) => ({
 </Base>
 
 <style>
-  .cat-sec { display: grid; grid-template-columns: 12rem 1fr; gap: 2.5rem; align-items: start; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
+  .cat-sec { display: grid; grid-template-columns: 12rem 1fr; gap: 2.5rem; align-items: start; margin-top: 3.5rem; padding: clamp(1.4rem, 4vw, 2.4rem); background: var(--peach); border-top: 6px solid var(--peach-deep); scroll-margin-top: 6rem; }
+  .cat-sec + .cat-sec { background: var(--mint); border-top-color: var(--mint-deep); }
   .cat-sec h2 { margin-top: 0; }
   .duo { margin: 2rem auto 0; width: min(100%, 24rem); }
-  .duo :global(img) { display: block; width: 100%; height: auto; border-radius: var(--r-lg); }
+  .duo :global(img) { display: block; width: 100%; height: auto; border: 1px solid var(--peach-deep); }
+  .intro { margin: 2.4rem auto 0; text-align: center; }
   .duo figcaption { margin-top: .6rem; text-align: center; color: var(--ink-soft); font-size: .9rem; }
-  .cat-sec :global(.avatar) { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 6px solid var(--ginger-soft); }
+  .cat-sec :global(.avatar) { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 6px solid var(--paper); }
   .album { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: .6rem; }
   .album li { margin: 0; }
   .album :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--r-md); }

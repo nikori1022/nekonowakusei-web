@@ -1,0 +1,23 @@
+---
+// ページの頭：幅いっぱいの色の帯に、猫アイコン・英字ラベル・タイトルを中央寄せ。説明文は帯の下に置く。
+import TopicIcon from './TopicIcon.astro';
+type Tone = 'peach' | 'mint' | 'lilac' | 'sky' | 'rose';
+interface Props { title: string; label: string; tone: Tone; icon: 'house' | 'bowl' | 'spark' | 'pin' | 'heart'; lead?: string }
+const { title, label, tone, icon, lead } = Astro.props;
+---
+<header class="ph" style={`--tone: var(--${tone}); --tone-deep: var(--${tone}-deep);`}>
+  <div class="band">
+    <TopicIcon icon={icon} size={44} />
+    <p class="label">{label}</p>
+    <h1>{title}</h1>
+  </div>
+  {(lead || Astro.slots.has('default')) && <div class="narrow lead">{lead && <p>{lead}</p>}<slot /></div>}
+</header>
+<style>
+  .ph { margin-top: 1.2rem; }
+  .band { display: flex; flex-direction: column; align-items: center; text-align: center; gap: .3rem; padding: clamp(2rem, 5vw, 3rem) var(--gutter); background: var(--tone-deep); color: #fff; --ti-stroke: var(--tone-deep); }
+  .label { margin: .3rem 0 0; font-size: .72rem; font-weight: 700; letter-spacing: .2em; }
+  .band h1 { margin: 0; color: #fff; font-size: clamp(1.6rem, 3.6vw, 2.3rem); }
+  .lead { text-align: center; padding-top: 1.8rem; color: var(--ink-soft); }
+  .lead p { margin: 0; line-height: 2; }
+</style>
