@@ -114,23 +114,29 @@ const website = {
 <style>
   .hero { padding-block: clamp(2rem, 6vw, 4.5rem) 1rem; }
   .hero-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(1.5rem, 4vw, 3.5rem); }
-  .badge { display: inline-block; margin: 0 0 1rem; padding: 0 0 .2rem; border-bottom: 1px solid currentColor; font-size: .85rem; font-weight: 700; color: var(--ginger-ink); }
-  .hero h1 { font-size: clamp(2.6rem, 7vw, 4.4rem); line-height: 1.2; margin-bottom: 1rem; letter-spacing: .04em; }
+  .badge { display: inline-block; margin: 0 0 1rem; padding: .25rem .8rem; background: var(--ginger-soft); font-size: .85rem; font-weight: 700; color: var(--ginger-ink); }
+  .hero h1 { font-size: clamp(2.6rem, 7vw, 4.4rem); line-height: 1.2; margin-bottom: 1rem; letter-spacing: .06em; font-weight: 500; }
   .h1-sub { display: block; font-size: clamp(1rem, 1.8vw, 1.25rem); letter-spacing: .06em; color: var(--ink-soft); margin-bottom: .5rem; }
   .lead { color: var(--ink-soft); max-width: 32em; }
   .actions { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: 1.6rem; }
   .hero-art { position: relative; }
 
-  .topics ul { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .8rem; }
-  .topics a { display: flex; align-items: center; gap: .7rem; padding: .7rem 1rem .7rem .7rem; border-radius: var(--r-md); background: var(--tone); color: var(--tone-deep); text-decoration: none; font-weight: 700; border: 1px solid transparent; transition: border-color .15s; }
-  .topics a:hover { border-color: currentColor; }
-  .topics span { display: flex; flex-direction: column; line-height: 1.35; }
+  .topics ul { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0; }
+  .topics a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .4rem; min-height: 8.5rem; padding: 1rem; background: var(--tone-deep); color: #fff; --ti-stroke: var(--tone-deep); text-decoration: none; font-weight: 700; text-align: center; transition: filter .15s; }
+  .topics a:hover { filter: brightness(.9); }
+  .topics span { display: flex; flex-direction: column; align-items: center; line-height: 1.4; }
+  /* スマホは2列。余った最後の1枚は横いっぱいに */
+  @media (max-width: 560px) {
+    .topics ul { grid-template-columns: 1fr 1fr; }
+    .topics li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .topics a { min-height: 6.5rem; }
+  }
   .topics small { font-weight: 500; font-size: .78rem; }
 
   .cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
   .cat { display: flex; align-items: center; gap: 1rem; padding: 1.3rem; border-radius: var(--r-md); background: var(--tone); color: var(--ink); text-decoration: none; border: 1px solid transparent; transition: border-color .15s; }
   .cat:hover { border-color: var(--tone-deep, var(--ink)); }
-  .cats :global(.face) { flex: none; width: 4.6rem; height: 4.6rem; object-fit: cover; border-radius: 50%; border: 3px solid var(--paper); box-shadow: 0 6px 14px -8px rgba(42, 51, 99, .5); }
+  .cats :global(.face) { flex: none; width: 4.6rem; height: 4.6rem; object-fit: cover; border-radius: 50%; border: 3px solid var(--paper); }
   .cat-body { display: flex; flex-direction: column; font-size: .9rem; line-height: 1.7; color: var(--ink-soft); }
   .cat-name { font-family: var(--font-head); font-weight: 700; font-size: 1.6rem; color: var(--ink); line-height: 1.3; }
   .cat-name.small { font-size: 1.15rem; }
@@ -139,7 +145,7 @@ const website = {
   .diary { list-style: none; padding: 0; margin: 0; display: grid; gap: .8rem; }
   .diary li { display: flex; gap: 1.2rem; align-items: center; padding: 1rem 1.2rem; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-md); position: relative; }
   .diary li:hover { border-color: var(--ginger); }
-  .diary time { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 4.4rem; aspect-ratio: 1; border-radius: var(--r-sm); background: var(--ginger-soft); color: var(--ginger-ink); font-size: .72rem; line-height: 1.2; }
+  .diary time { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 4.4rem; aspect-ratio: 1; border-radius: var(--r-sm); background: var(--ink); color: #fff; font-size: .72rem; line-height: 1.2; }
   .diary time span { font-family: var(--font-head); font-weight: 700; font-size: 1.15rem; }
   .diary a { color: var(--ink); text-decoration: none; font-weight: 700; }
   .diary a::after { content: ''; position: absolute; inset: 0; }
@@ -148,7 +154,7 @@ const website = {
   .diary :global(.thumb) { flex: none; width: 4.8rem; height: 4.8rem; object-fit: cover; border-radius: var(--r-md); }
   .diary p { margin: .1rem 0 0; color: var(--ink-soft); font-size: .9rem; line-height: 1.7; }
 
-  .mission { background: var(--mint); border-radius: var(--r-lg); padding: clamp(1.8rem, 5vw, 3.2rem); }
+  .mission { background: var(--mint); border-top: 6px solid var(--mint-deep); border-radius: var(--r-lg); padding: clamp(1.8rem, 5vw, 3.2rem); }
   .mission > div { max-width: 40em; }
   .mission h2 { margin-bottom: .8rem; }
 

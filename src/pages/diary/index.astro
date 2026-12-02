@@ -34,7 +34,7 @@ const diary = (await getCollection('diary')).sort((a, b) => +b.data.published - 
   .days { list-style: none; padding: 0; margin: 0; display: grid; gap: .9rem; }
   .days li { position: relative; display: flex; gap: 1.2rem; align-items: center; padding: 1.1rem 1.3rem; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-md); }
   .days li:hover { border-color: var(--ginger); }
-  .days time { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 4.6rem; aspect-ratio: 1; border-radius: var(--r-sm); background: var(--ginger-soft); color: var(--ginger-ink); font-size: .72rem; line-height: 1.2; }
+  .days time { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 4.6rem; aspect-ratio: 1; border-radius: var(--r-sm); background: var(--ink); color: #fff; font-size: .72rem; line-height: 1.2; }
   .days time span { font-family: var(--font-head); font-weight: 700; font-size: 1.2rem; }
   .days a { color: var(--ink); text-decoration: none; font-weight: 700; font-size: 1.05rem; }
   .days a::after { content: ''; position: absolute; inset: 0; }
@@ -43,5 +43,5 @@ const diary = (await getCollection('diary')).sort((a, b) => +b.data.published - 
   .days :global(.thumb) { flex: none; width: 5.5rem; height: 5.5rem; object-fit: cover; border-radius: var(--r-md); }
   @media (max-width: 520px) { .days :global(.thumb) { width: 3.6rem; height: 3.6rem; } .days time { width: 3.8rem; } .days li { gap: .8rem; padding: .9rem; } }
   .who { display: flex; gap: .3rem; }
-  .who span { font-size: .75rem; padding: 0 .6rem; border-radius: var(--r-sm); background: var(--mint); color: var(--mint-deep); font-weight: 700; }
+  .who span { font-size: .75rem; padding: 0 .6rem; border-radius: var(--r-sm); background: var(--mint-deep); color: #fff; font-weight: 700; }
 </style>

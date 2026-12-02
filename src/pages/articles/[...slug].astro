@@ -81,8 +81,8 @@ const toc = headings.filter((h) => h.depth === 2);
 </Base>
 
 <style>
-  .art-head { margin: 1.4rem 0 1.8rem; padding: clamp(1.4rem, 4vw, 2.2rem); border-radius: var(--r-lg); background: var(--tone); }
-  .chip { display: inline-flex; align-items: center; gap: .35rem; padding: .2rem .9rem .2rem .3rem; border-radius: var(--r-sm); background: var(--paper); color: var(--tone-deep); font-weight: 700; font-size: .88rem; text-decoration: none; }
+  .art-head { margin: 1.4rem 0 1.8rem; padding: clamp(1.4rem, 4vw, 2.2rem); background: var(--tone); border-top: 6px solid var(--tone-deep); }
+  .chip { display: inline-flex; align-items: center; gap: .35rem; padding: .2rem .9rem .2rem .3rem; background: var(--tone-deep); color: #fff; --ti-stroke: var(--tone-deep); font-weight: 700; font-size: .88rem; text-decoration: none; }
   .art-head h1 { margin: .9rem 0 .7rem; font-size: clamp(1.55rem, 3.4vw, 2.15rem); }
   .desc { color: var(--ink-soft); margin-bottom: .8rem; }
   .meta { font-size: .82rem; color: var(--ink-soft); margin: 0; }
@@ -100,7 +100,7 @@ const toc = headings.filter((h) => h.depth === 2);
   .sources h2 { font-size: 1rem; }
   .visit { display: flex; gap: 1rem; align-items: center; margin-top: 2.5rem; background: var(--ginger-soft); padding: 1.2rem 1.4rem; border-radius: var(--r-md); }
   .visit p { margin: 0; }
-  .visit-face { flex: none; width: 3.2rem; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffb466, var(--ginger) 62%, #d97520); }
+  .visit-face { flex: none; width: 3.2rem; aspect-ratio: 1; border-radius: 50%; background: var(--ginger); }
   .tone-peach { --tone: var(--peach); --tone-deep: var(--peach-deep); }
   .tone-mint { --tone: var(--mint); --tone-deep: var(--mint-deep); }
   .tone-lilac { --tone: var(--lilac); --tone-deep: var(--lilac-deep); }
