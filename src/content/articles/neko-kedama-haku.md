@@ -4,7 +4,7 @@ description: 猫が毛玉を吐くのは何回までなら様子見でいいの�
 category: 暮らし
 published: 2026-12-02
 cover: ../../assets/cats/mag/neko-kedama-haku-0124.jpg
-coverAlt: 白い壁の前で横を向いて座る、口元の白いムギ
+coverAlt: 白い壁の前で横を向いて座る茶トラの猫
 cats: [テン, ムギ]
 sources:
   - name: コーネル大学 猫健康センター「The Danger of Hairballs」
