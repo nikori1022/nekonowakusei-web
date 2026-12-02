@@ -82,7 +82,7 @@ const toc = headings.filter((h) => h.depth === 2);
 
 <style>
   .art-head { margin: 1.4rem 0 1.8rem; padding: clamp(1.4rem, 4vw, 2.2rem); border-radius: var(--r-lg); background: var(--tone); }
-  .chip { display: inline-flex; align-items: center; gap: .35rem; padding: .2rem .9rem .2rem .3rem; border-radius: 999px; background: var(--paper); color: var(--tone-deep); font-weight: 700; font-size: .88rem; text-decoration: none; }
+  .chip { display: inline-flex; align-items: center; gap: .35rem; padding: .2rem .9rem .2rem .3rem; border-radius: var(--r-sm); background: var(--paper); color: var(--tone-deep); font-weight: 700; font-size: .88rem; text-decoration: none; }
   .art-head h1 { margin: .9rem 0 .7rem; font-size: clamp(1.55rem, 3.4vw, 2.15rem); }
   .desc { color: var(--ink-soft); margin-bottom: .8rem; }
   .meta { font-size: .82rem; color: var(--ink-soft); margin: 0; }
@@ -90,7 +90,7 @@ const toc = headings.filter((h) => h.depth === 2);
   .cover img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--r-lg); display: block; }
   .body :global(img) { width: 100%; height: auto; max-height: 75vh; object-fit: cover; border-radius: var(--r-md); display: block; }
   .body :global(p:has(> img) > em) { display: block; text-align: center; font-size: .85rem; color: var(--ink-soft); font-style: normal; margin-top: .5rem; }
-  .toc { background: var(--paper); border: 2px solid var(--line); border-radius: var(--r-md); padding: 1.1rem 1.4rem; margin: 0 0 2rem; }
+  .toc { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-md); padding: 1.1rem 1.4rem; margin: 0 0 2rem; }
   .toc p { font-weight: 700; margin-bottom: .3rem; }
   .toc ol { margin: 0; padding-left: 1.3em; }
   .toc li::marker { color: var(--ginger); font-weight: 700; }

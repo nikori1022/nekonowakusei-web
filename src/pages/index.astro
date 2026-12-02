@@ -112,34 +112,34 @@ const website = {
 </Base>
 
 <style>
-  .hero { padding-block: clamp(2rem, 6vw, 4.5rem) 1rem; background: radial-gradient(60rem 30rem at 85% 20%, var(--lilac), transparent 60%), radial-gradient(40rem 26rem at 5% 90%, var(--peach), transparent 60%); }
+  .hero { padding-block: clamp(2rem, 6vw, 4.5rem) 1rem; }
   .hero-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(1.5rem, 4vw, 3.5rem); }
-  .badge { display: inline-block; margin: 0 0 1rem; padding: .3rem .9rem; border-radius: 999px; background: var(--paper); border: 2px solid var(--line); font-size: .85rem; font-weight: 700; color: var(--ginger-ink); }
-  .hero h1 { font-size: clamp(2.6rem, 7vw, 4.4rem); line-height: 1.15; margin-bottom: 1rem; letter-spacing: .08em; }
+  .badge { display: inline-block; margin: 0 0 1rem; padding: 0 0 .2rem; border-bottom: 1px solid currentColor; font-size: .85rem; font-weight: 700; color: var(--ginger-ink); }
+  .hero h1 { font-size: clamp(2.6rem, 7vw, 4.4rem); line-height: 1.2; margin-bottom: 1rem; letter-spacing: .04em; }
   .h1-sub { display: block; font-size: clamp(1rem, 1.8vw, 1.25rem); letter-spacing: .06em; color: var(--ink-soft); margin-bottom: .5rem; }
   .lead { color: var(--ink-soft); max-width: 32em; }
   .actions { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: 1.6rem; }
   .hero-art { position: relative; }
 
   .topics ul { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .8rem; }
-  .topics a { display: flex; align-items: center; gap: .7rem; padding: .7rem 1rem .7rem .7rem; border-radius: var(--r-md); background: var(--tone); color: var(--tone-deep); text-decoration: none; font-weight: 700; transition: transform .15s; }
-  .topics a:hover { transform: translateY(-2px); }
+  .topics a { display: flex; align-items: center; gap: .7rem; padding: .7rem 1rem .7rem .7rem; border-radius: var(--r-md); background: var(--tone); color: var(--tone-deep); text-decoration: none; font-weight: 700; border: 1px solid transparent; transition: border-color .15s; }
+  .topics a:hover { border-color: currentColor; }
   .topics span { display: flex; flex-direction: column; line-height: 1.35; }
   .topics small { font-weight: 500; font-size: .78rem; }
 
   .cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
-  .cat { display: flex; align-items: center; gap: 1rem; padding: 1.3rem; border-radius: var(--r-md); background: var(--tone); color: var(--ink); text-decoration: none; transition: transform .15s; }
-  .cat:hover { transform: translateY(-3px); }
+  .cat { display: flex; align-items: center; gap: 1rem; padding: 1.3rem; border-radius: var(--r-md); background: var(--tone); color: var(--ink); text-decoration: none; border: 1px solid transparent; transition: border-color .15s; }
+  .cat:hover { border-color: var(--tone-deep, var(--ink)); }
   .cats :global(.face) { flex: none; width: 4.6rem; height: 4.6rem; object-fit: cover; border-radius: 50%; border: 3px solid var(--paper); box-shadow: 0 6px 14px -8px rgba(42, 51, 99, .5); }
   .cat-body { display: flex; flex-direction: column; font-size: .9rem; line-height: 1.7; color: var(--ink-soft); }
   .cat-name { font-family: var(--font-head); font-weight: 700; font-size: 1.6rem; color: var(--ink); line-height: 1.3; }
   .cat-name.small { font-size: 1.15rem; }
-  .follow { border: 2px dashed var(--lilac-deep); background: var(--paper); }
+  .follow { border: 1px dashed var(--ink-soft); background: var(--paper); }
 
   .diary { list-style: none; padding: 0; margin: 0; display: grid; gap: .8rem; }
-  .diary li { display: flex; gap: 1.2rem; align-items: center; padding: 1rem 1.2rem; background: var(--paper); border: 2px solid var(--line); border-radius: var(--r-md); position: relative; }
+  .diary li { display: flex; gap: 1.2rem; align-items: center; padding: 1rem 1.2rem; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-md); position: relative; }
   .diary li:hover { border-color: var(--ginger); }
-  .diary time { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 4.4rem; aspect-ratio: 1; border-radius: 50%; background: var(--ginger-soft); color: var(--ginger-ink); font-size: .72rem; line-height: 1.2; }
+  .diary time { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 4.4rem; aspect-ratio: 1; border-radius: var(--r-sm); background: var(--ginger-soft); color: var(--ginger-ink); font-size: .72rem; line-height: 1.2; }
   .diary time span { font-family: var(--font-head); font-weight: 700; font-size: 1.15rem; }
   .diary a { color: var(--ink); text-decoration: none; font-weight: 700; }
   .diary a::after { content: ''; position: absolute; inset: 0; }

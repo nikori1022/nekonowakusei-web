@@ -1,26 +1,28 @@
-/* ねこの惑星 デザイントークン（パステル×カード）
-   白い地に、トピックごとのパステル色。茶トラのオレンジを「主役の色」として少しだけ使う。 */
+/* ねこの惑星 デザイントークン（紙と墨×茶トラ）
+   生成りの紙に墨色の文字。トピック色は彩度を落とし、茶トラのオレンジだけを主役に少し使う。
+   「AIが作ったっぽさ」を避けるため、ピル型・大きな角丸・ぼかしグラデは使わない。 */
 :root {
-  --ink: #2c2f4a;          /* 本文 */
-  --ink-soft: #626784;     /* 補足テキスト */
+  --ink: #2b2622;          /* 本文 */
+  --ink-soft: #675e55;     /* 補足テキスト */
   --paper: #ffffff;
-  --bg: #fbfaff;           /* ページの地：ほんのりラベンダーがかった白 */
-  --line: #ebe8f5;
+  --bg: #faf6ef;           /* ページの地：生成りの紙 */
+  --line: #e6ddcf;
+  --wash: #f3ece1;         /* 薄い面（ホバー・表の見出し） */
 
   --ginger: #f2913d;       /* 茶トラ：ボタン・アクセント */
-  --ginger-ink: #b0531a;   /* 白地のリンク（4.5:1以上） */
-  --ginger-soft: #ffeedd;
+  --ginger-ink: #a34b16;   /* 白地のリンク（4.5:1以上） */
+  --ginger-soft: #fbebdc;
 
   /* トピックごとのパステル（地 / 濃いめ） */
-  --peach: #ffe9dc;  --peach-deep: #9e4214;
-  --mint: #dcf3ea;   --mint-deep: #1d6650;
-  --lilac: #ece7fd;  --lilac-deep: #5540ad;
-  --sky: #e1effd;    --sky-deep: #225788;
-  --rose: #fde6ee;   --rose-deep: #932b53;
+  --peach: #f5e5d7;  --peach-deep: #8a3c14;
+  --mint: #e4ebdf;   --mint-deep: #33573a;
+  --lilac: #ebe5ea;  --lilac-deep: #5a4262;
+  --sky: #e2e8ea;    --sky-deep: #2f5266;
+  --rose: #f3e3df;   --rose-deep: #873540;
 
   --night: #2a3363;        /* 惑星の夜空（ヒーローのイラスト背景にだけ使う） */
 
-  --font-head: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', 'BIZ UDPGothic', sans-serif;
+  --font-head: 'Zen Old Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
   --font-body: 'Hiragino Sans', 'Noto Sans JP', 'BIZ UDPGothic', 'Yu Gothic', sans-serif;
 
   --fs-sm: .875rem;
@@ -30,9 +32,9 @@
   --fs-3: 1.875rem;
   --fs-4: 2.4rem;
 
-  --r-sm: 12px;
-  --r-md: 20px;
-  --r-lg: 32px;
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 12px;
 
   --measure: 36em;
   --gutter: clamp(1.1rem, 4vw, 2rem);
@@ -47,7 +49,7 @@ body {
   font-family: var(--font-body);
   font-size: 1.0625rem;
   line-height: 1.95;
-  letter-spacing: .03em;
+  letter-spacing: .02em;
   -webkit-font-smoothing: antialiased;
 }
 img, svg { max-width: 100%; height: auto; display: block; }
@@ -55,8 +57,8 @@ img, svg { max-width: 100%; height: auto; display: block; }
 h1, h2, h3 {
   font-family: var(--font-head);
   font-weight: 700;
-  line-height: 1.45;
-  letter-spacing: .05em;
+  line-height: 1.5;
+  letter-spacing: .03em;
   margin: 0 0 .6em;
   text-wrap: balance;
 }
@@ -88,16 +90,15 @@ a:hover { text-decoration-thickness: 2px; }
 .prose table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 0 0 1.6em; font-size: .95em; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-sm); overflow: hidden; }
 .prose th, .prose td { padding: .7em .9em; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
 .prose tr:last-child th, .prose tr:last-child td { border-bottom: 0; }
-.prose thead th, .prose tbody th { background: #f6f4fd; font-weight: 700; white-space: nowrap; }
+.prose thead th, .prose tbody th { background: var(--wash); font-weight: 700; white-space: nowrap; }
 .prose blockquote { margin: 0 0 1.6em; padding: 1em 1.2em; background: var(--ginger-soft); border-radius: var(--r-sm); }
 .prose strong { background: linear-gradient(transparent 62%, #ffe2c4 62%); }
 
 /* ボタン */
-.btn { display: inline-flex; align-items: center; gap: .5em; background: var(--ginger); color: var(--ink); font-weight: 700; padding: .85rem 1.7rem; border-radius: 999px; text-decoration: none; box-shadow: 0 6px 0 #d9762a; transition: transform .12s, box-shadow .12s; }
-.btn:hover { transform: translateY(2px); box-shadow: 0 4px 0 #d9762a; text-decoration: none; }
-.btn:active { transform: translateY(6px); box-shadow: 0 0 0 #d9762a; }
-.btn-ghost { display: inline-flex; align-items: center; gap: .4em; font-weight: 700; color: var(--ink); text-decoration: none; padding: .8rem 1.3rem; border-radius: 999px; background: var(--paper); border: 2px solid var(--line); }
-.btn-ghost:hover { border-color: var(--ginger); }
+.btn { display: inline-flex; align-items: center; gap: .5em; background: var(--ginger); color: var(--ink); font-weight: 700; padding: .8rem 1.5rem; border-radius: var(--r-sm); text-decoration: none; transition: background-color .15s; }
+.btn:hover { background: #e47f29; text-decoration: none; }
+.btn-ghost { display: inline-flex; align-items: center; gap: .4em; font-weight: 700; color: var(--ink); text-decoration: none; padding: .8rem 1.3rem; border-radius: var(--r-sm); background: var(--paper); border: 1px solid var(--ink-soft); }
+.btn-ghost:hover { border-color: var(--ink); background: var(--wash); }
 
 /* セクション見出し（左に小さな説明） */
 .sec { margin-top: clamp(3.5rem, 8vw, 6rem); }
@@ -118,7 +119,7 @@ a:hover { text-decoration-thickness: 2px; }
 }
 
 /* 固定ページ（施設について・利用者募集など）の書き出し */
-.page > h1:first-child, .page > .meta + h1 { margin-top: 1.6rem; padding-bottom: .9rem; border-bottom: 3px dotted var(--line); }
+.page > h1:first-child, .page > .meta + h1 { margin-top: 1.6rem; padding-bottom: .9rem; border-bottom: 1px solid var(--ink); }
 
 /* 画面には出さず読み上げだけするテキスト */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
