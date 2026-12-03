@@ -190,8 +190,9 @@ const nav = [
   .visit:hover { background: var(--accent-hover); }
   @media (max-width: 900px) {
     .head-row { flex-wrap: wrap; row-gap: .3rem; }
-    .site-head nav { order: 3; width: 100%; overflow-x: auto; scrollbar-width: none; }
-    .site-head ul { width: max-content; }
+    /* 横スクロールだと右端の項目が見切れるので、折り返して全部見せる */
+    .site-head nav { order: 3; width: 100%; }
+    .site-head ul { flex-wrap: wrap; justify-content: center; row-gap: 0; }
     .site-head nav a { padding: .35rem .75rem; font-size: .88rem; }
   }
 
