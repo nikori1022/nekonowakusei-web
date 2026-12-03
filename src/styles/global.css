@@ -1,11 +1,10 @@
-/* ねこの惑星 デザイントークン（白地×ベタ塗り5色）
-   白い地に黒い文字。色はトピックの5色を「ベタ塗りのタイル・チップ・ボタン」として使う。
-   AIっぽさを避けるため、角丸・影・グラデ・ピル型は使わない。かわいさは丸文字の見出しと猫アイコンで出す。 */
+/* ねこの惑星 デザイントークン（クリーム地×ベタ塗り5色×惑星の丸）
+   色はトピックの5色をベタ塗りで使う。形は「惑星」にちなんで丸と弧。影とグラデは使わない。 */
 :root {
   --ink: #1a1a1a;          /* 本文 */
   --ink-soft: #555555;     /* 補足テキスト */
   --paper: #ffffff;
-  --bg: #ffffff;
+  --bg: #fffaf2;
   --line: #e2e2e2;
   --wash: #f5f5f5;         /* 薄い面（ホバー・表の見出し） */
 
@@ -25,7 +24,7 @@
 
   --night: #2a3363;        /* 惑星の夜空（ヒーローのイラスト背景にだけ使う） */
 
-  --font-head: 'Kiwi Maru', 'Hiragino Maru Gothic ProN', 'BIZ UDPGothic', sans-serif;
+  --font-head: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', 'BIZ UDPGothic', sans-serif;
   --font-body: 'Noto Sans JP', 'Hiragino Sans', 'BIZ UDPGothic', 'Yu Gothic', sans-serif;
 
   --fs-sm: .875rem;
@@ -35,9 +34,10 @@
   --fs-3: 1.875rem;
   --fs-4: 2.4rem;
 
-  --r-sm: 0;
-  --r-md: 0;
-  --r-lg: 0;
+  --r-sm: 10px;
+  --r-md: 18px;
+  --r-lg: 28px;
+  --r-pill: 999px;
 
   --measure: 36em;
   --gutter: clamp(1.1rem, 4vw, 2rem);
@@ -59,7 +59,7 @@ img, svg { max-width: 100%; height: auto; display: block; }
 
 h1, h2, h3 {
   font-family: var(--font-head);
-  font-weight: 500;
+  font-weight: 700;
   line-height: 1.55;
   letter-spacing: .04em;
   margin: 0 0 .6em;
@@ -98,17 +98,19 @@ a:hover { text-decoration-thickness: 2px; }
 .prose strong { background: linear-gradient(transparent 62%, #ffe2c4 62%); }
 
 /* ボタン */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5em; min-width: 15rem; background: var(--accent); color: #fff; font-weight: 700; padding: 1rem 2rem; text-decoration: none; transition: background-color .15s; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5em; min-width: 15rem; background: var(--accent); color: #fff; font-weight: 700; padding: 1rem 2rem; border-radius: var(--r-pill); text-decoration: none; transition: background-color .15s; }
 .btn:hover { background: var(--accent-hover); text-decoration: none; }
-.btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: .4em; min-width: 15rem; font-weight: 500; color: var(--ink); text-decoration: none; padding: calc(1rem - 2px) 2rem; background: var(--paper); border: 2px solid var(--ink); transition: background-color .15s, color .15s; }
+.btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: .4em; min-width: 15rem; font-weight: 500; color: var(--ink); text-decoration: none; padding: calc(1rem - 2px) 2rem; background: var(--paper); border: 2px solid var(--ink); border-radius: var(--r-pill); transition: background-color .15s, color .15s; }
 .btn-ghost:hover { background: var(--ink); color: #fff; }
 
 /* セクション見出し（左に小さな説明） */
 .sec { margin-top: clamp(3.5rem, 8vw, 6rem); }
-.sec-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: .6rem; margin-bottom: 2rem; }
+.sec-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1.2rem; margin-bottom: 2rem; }
+.sec-head h2 { display: flex; align-items: center; gap: .5em; }
+.sec-head h2::before { content: ''; flex: none; width: .75em; height: .75em; border-radius: 50%; background: var(--ginger); box-shadow: inset -.18em -.12em 0 rgba(0,0,0,.12); }
 .sec-head h2 { margin: 0; }
 .sec-head p { margin: .2rem 0 0; color: var(--ink-soft); }
-.more { display: inline-block; font-size: .9rem; color: var(--ink); text-decoration: none; padding: .45rem 1.4rem; border: 2px solid var(--ink); transition: background-color .15s, color .15s; }
+.more { display: inline-block; font-size: .9rem; color: var(--ink); text-decoration: none; padding: .45rem 1.4rem; border: 2px solid var(--ink); border-radius: var(--r-pill); transition: background-color .15s, color .15s; }
 .more:hover { background: var(--ink); color: #fff; }
 
 /* カードの並び */
