@@ -81,8 +81,9 @@ const toc = headings.filter((h) => h.depth === 2);
 </Base>
 
 <style>
-  .art-head { margin: 1.4rem 0 1.8rem; padding: clamp(1.4rem, 4vw, 2.2rem); border-radius: var(--r-lg); background: var(--tone); }
-  .chip { display: inline-flex; align-items: center; gap: .35rem; padding: .2rem .9rem .2rem .3rem; border-radius: 999px; background: var(--paper); color: var(--tone-deep); font-weight: 700; font-size: .88rem; text-decoration: none; }
+  .art-head { margin: 2rem 0 2rem; padding-bottom: 1.6rem; text-align: center; border-bottom: 2px solid var(--ink); }
+  .art-head .desc { text-align: left; }
+  .chip { display: inline-flex; align-items: center; gap: .35rem; padding: .2rem .9rem .2rem .3rem; background: var(--tone-deep); color: #fff; --ti-stroke: var(--tone-deep); font-weight: 700; font-size: .88rem; text-decoration: none; }
   .art-head h1 { margin: .9rem 0 .7rem; font-size: clamp(1.55rem, 3.4vw, 2.15rem); }
   .desc { color: var(--ink-soft); margin-bottom: .8rem; }
   .meta { font-size: .82rem; color: var(--ink-soft); margin: 0; }
@@ -90,7 +91,7 @@ const toc = headings.filter((h) => h.depth === 2);
   .cover img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--r-lg); display: block; }
   .body :global(img) { width: 100%; height: auto; max-height: 75vh; object-fit: cover; border-radius: var(--r-md); display: block; }
   .body :global(p:has(> img) > em) { display: block; text-align: center; font-size: .85rem; color: var(--ink-soft); font-style: normal; margin-top: .5rem; }
-  .toc { background: var(--paper); border: 2px solid var(--line); border-radius: var(--r-md); padding: 1.1rem 1.4rem; margin: 0 0 2rem; }
+  .toc { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-md); padding: 1.1rem 1.4rem; margin: 0 0 2rem; }
   .toc p { font-weight: 700; margin-bottom: .3rem; }
   .toc ol { margin: 0; padding-left: 1.3em; }
   .toc li::marker { color: var(--ginger); font-weight: 700; }
@@ -100,7 +101,7 @@ const toc = headings.filter((h) => h.depth === 2);
   .sources h2 { font-size: 1rem; }
   .visit { display: flex; gap: 1rem; align-items: center; margin-top: 2.5rem; background: var(--ginger-soft); padding: 1.2rem 1.4rem; border-radius: var(--r-md); }
   .visit p { margin: 0; }
-  .visit-face { flex: none; width: 3.2rem; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffb466, var(--ginger) 62%, #d97520); }
+  .visit-face { flex: none; width: 3.2rem; aspect-ratio: 1; border-radius: 50%; background: var(--ginger); }
   .tone-peach { --tone: var(--peach); --tone-deep: var(--peach-deep); }
   .tone-mint { --tone: var(--mint); --tone-deep: var(--mint-deep); }
   .tone-lilac { --tone: var(--lilac); --tone-deep: var(--lilac-deep); }

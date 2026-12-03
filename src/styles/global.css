@@ -1,27 +1,32 @@
-/* ねこの惑星 デザイントークン（パステル×カード）
-   白い地に、トピックごとのパステル色。茶トラのオレンジを「主役の色」として少しだけ使う。 */
+/* ねこの惑星 デザイントークン（白地×ベタ塗り5色）
+   白い地に黒い文字。色はトピックの5色を「ベタ塗りのタイル・チップ・ボタン」として使う。
+   AIっぽさを避けるため、角丸・影・グラデ・ピル型は使わない。かわいさは丸文字の見出しと猫アイコンで出す。 */
 :root {
-  --ink: #2c2f4a;          /* 本文 */
-  --ink-soft: #626784;     /* 補足テキスト */
+  --ink: #1a1a1a;          /* 本文 */
+  --ink-soft: #555555;     /* 補足テキスト */
   --paper: #ffffff;
-  --bg: #fbfaff;           /* ページの地：ほんのりラベンダーがかった白 */
-  --line: #ebe8f5;
+  --bg: #ffffff;
+  --line: #e2e2e2;
+  --wash: #f5f5f5;         /* 薄い面（ホバー・表の見出し） */
 
-  --ginger: #f2913d;       /* 茶トラ：ボタン・アクセント */
-  --ginger-ink: #b0531a;   /* 白地のリンク（4.5:1以上） */
-  --ginger-soft: #ffeedd;
+  --ginger: #f3aa3c;       /* 茶トラ：マーカー・フォーカス枠 */
+  --ginger-ink: #a3520f;   /* リンク（白地で4.5:1以上） */
+  --ginger-soft: #fdf1dc;
 
-  /* トピックごとのパステル（地 / 濃いめ） */
-  --peach: #ffe9dc;  --peach-deep: #9e4214;
-  --mint: #dcf3ea;   --mint-deep: #1d6650;
-  --lilac: #ece7fd;  --lilac-deep: #5540ad;
-  --sky: #e1effd;    --sky-deep: #225788;
-  --rose: #fde6ee;   --rose-deep: #932b53;
+  /* トピックの5色（地＝薄い色 / deep＝ベタ塗り。deepの上は白文字で4.5:1以上） */
+  --peach: #fcebe7;  --peach-deep: #c4503b;   /* コーラル */
+  --mint: #e5f3e8;   --mint-deep: #23803e;    /* 緑 */
+  --lilac: #fdf1dc;  --lilac-deep: #9a5f00;   /* からし */
+  --sky: #e3f1f3;    --sky-deep: #2b7682;     /* 青緑 */
+  --rose: #fbe7ee;   --rose-deep: #c23a62;    /* ピンク */
+
+  --accent: var(--peach-deep);     /* メインのボタン */
+  --accent-hover: #a63f2c;
 
   --night: #2a3363;        /* 惑星の夜空（ヒーローのイラスト背景にだけ使う） */
 
-  --font-head: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', 'BIZ UDPGothic', sans-serif;
-  --font-body: 'Hiragino Sans', 'Noto Sans JP', 'BIZ UDPGothic', 'Yu Gothic', sans-serif;
+  --font-head: 'Kiwi Maru', 'Hiragino Maru Gothic ProN', 'BIZ UDPGothic', sans-serif;
+  --font-body: 'Noto Sans JP', 'Hiragino Sans', 'BIZ UDPGothic', 'Yu Gothic', sans-serif;
 
   --fs-sm: .875rem;
   --fs-0: 1rem;
@@ -30,9 +35,9 @@
   --fs-3: 1.875rem;
   --fs-4: 2.4rem;
 
-  --r-sm: 12px;
-  --r-md: 20px;
-  --r-lg: 32px;
+  --r-sm: 0;
+  --r-md: 0;
+  --r-lg: 0;
 
   --measure: 36em;
   --gutter: clamp(1.1rem, 4vw, 2rem);
@@ -47,16 +52,16 @@ body {
   font-family: var(--font-body);
   font-size: 1.0625rem;
   line-height: 1.95;
-  letter-spacing: .03em;
+  letter-spacing: .04em;
   -webkit-font-smoothing: antialiased;
 }
 img, svg { max-width: 100%; height: auto; display: block; }
 
 h1, h2, h3 {
   font-family: var(--font-head);
-  font-weight: 700;
-  line-height: 1.45;
-  letter-spacing: .05em;
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: .04em;
   margin: 0 0 .6em;
   text-wrap: balance;
 }
@@ -88,24 +93,23 @@ a:hover { text-decoration-thickness: 2px; }
 .prose table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 0 0 1.6em; font-size: .95em; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-sm); overflow: hidden; }
 .prose th, .prose td { padding: .7em .9em; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
 .prose tr:last-child th, .prose tr:last-child td { border-bottom: 0; }
-.prose thead th, .prose tbody th { background: #f6f4fd; font-weight: 700; white-space: nowrap; }
+.prose thead th, .prose tbody th { background: var(--wash); font-weight: 700; white-space: nowrap; }
 .prose blockquote { margin: 0 0 1.6em; padding: 1em 1.2em; background: var(--ginger-soft); border-radius: var(--r-sm); }
 .prose strong { background: linear-gradient(transparent 62%, #ffe2c4 62%); }
 
 /* ボタン */
-.btn { display: inline-flex; align-items: center; gap: .5em; background: var(--ginger); color: var(--ink); font-weight: 700; padding: .85rem 1.7rem; border-radius: 999px; text-decoration: none; box-shadow: 0 6px 0 #d9762a; transition: transform .12s, box-shadow .12s; }
-.btn:hover { transform: translateY(2px); box-shadow: 0 4px 0 #d9762a; text-decoration: none; }
-.btn:active { transform: translateY(6px); box-shadow: 0 0 0 #d9762a; }
-.btn-ghost { display: inline-flex; align-items: center; gap: .4em; font-weight: 700; color: var(--ink); text-decoration: none; padding: .8rem 1.3rem; border-radius: 999px; background: var(--paper); border: 2px solid var(--line); }
-.btn-ghost:hover { border-color: var(--ginger); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5em; min-width: 15rem; background: var(--accent); color: #fff; font-weight: 700; padding: 1rem 2rem; text-decoration: none; transition: background-color .15s; }
+.btn:hover { background: var(--accent-hover); text-decoration: none; }
+.btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: .4em; min-width: 15rem; font-weight: 500; color: var(--ink); text-decoration: none; padding: calc(1rem - 2px) 2rem; background: var(--paper); border: 2px solid var(--ink); transition: background-color .15s, color .15s; }
+.btn-ghost:hover { background: var(--ink); color: #fff; }
 
 /* セクション見出し（左に小さな説明） */
 .sec { margin-top: clamp(3.5rem, 8vw, 6rem); }
-.sec-head { display: flex; align-items: end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.4rem; }
+.sec-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: .6rem; margin-bottom: 2rem; }
 .sec-head h2 { margin: 0; }
 .sec-head p { margin: .2rem 0 0; color: var(--ink-soft); }
-.more { font-weight: 700; text-decoration: none; }
-.more:hover { text-decoration: underline; }
+.more { display: inline-block; font-size: .9rem; color: var(--ink); text-decoration: none; padding: .45rem 1.4rem; border: 2px solid var(--ink); transition: background-color .15s, color .15s; }
+.more:hover { background: var(--ink); color: #fff; }
 
 /* カードの並び */
 .grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
@@ -118,7 +122,10 @@ a:hover { text-decoration-thickness: 2px; }
 }
 
 /* 固定ページ（施設について・利用者募集など）の書き出し */
-.page > h1:first-child, .page > .meta + h1 { margin-top: 1.6rem; padding-bottom: .9rem; border-bottom: 3px dotted var(--line); }
+.page > h1:first-child, .page > .meta + h1 { margin-top: 1.6rem; padding-bottom: .9rem; border-bottom: 2px solid var(--ink); }
 
 /* 画面には出さず読み上げだけするテキスト */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ページ見出し（PageHead）の下に続く本文 */
+.ph + .page { margin-top: 2.6rem; }

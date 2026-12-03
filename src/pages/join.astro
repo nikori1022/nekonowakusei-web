@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
 import { Picture } from 'astro:assets';
 import { PHOTOS } from '../photos';
 import { SITE, u } from '../site';
@@ -33,9 +34,8 @@ const faqLd = {
   jsonLd={[faqLd]}
   image={PHOTOS.both.src}
 >
+  <PageHead title="猫のお世話が、あなたの仕事になる場所" label="RECRUIT" tone="sky" icon="house" lead="就労継続支援B型の事業所をお探しの方へ" />
   <article class="narrow prose page">
-    <p class="kicker">就労継続支援B型の事業所をお探しの方へ</p>
-    <h1>猫のお世話が、あなたの仕事になる場所</h1>
     <p>ねこの惑星は、就労継続支援B型事業所「ラシクラボ小倉鍛冶町」の利用者さんと職員が一緒に運営している保護猫施設です。茶トラのテンとムギのお世話は、事業所の作業のひとつ。北九州・小倉で通える事業所を探している方は、ぜひ一度見学・体験にお越しください。</p>
 
     <figure class="photo">
@@ -67,9 +67,8 @@ const faqLd = {
 </Base>
 
 <style>
-  .kicker { margin: 0 0 .4rem; font-weight: 700; color: var(--ginger-ink); }
   .photo { margin: 1.6rem auto; width: min(100%, 22rem); }
-  .photo :global(img) { display: block; width: 100%; height: auto; border-radius: var(--r-lg); }
+  .photo :global(img) { display: block; width: 100%; height: auto; border: 1px solid var(--sky-deep); }
   .faq dt { font-weight: 700; margin-top: 1.4rem; }
   .faq dd { margin: .4rem 0 0; }
 </style>

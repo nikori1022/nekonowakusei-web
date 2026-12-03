@@ -2,15 +2,17 @@
 import Base from '../layouts/Base.astro';
 import MugiPlanet from '../components/MugiPlanet.astro';
 import { Image } from 'astro:assets';
-import { PHOTOS } from '../photos';
+import { PHOTOS, GALLERY } from '../photos';
+import TopicNav from '../components/TopicNav.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import TopicIcon from '../components/TopicIcon.astro';
 import { getCollection } from 'astro:content';
-import { SITE, u, formatDate, isoDate } from '../site';
+import { SITE, u, formatDate } from '../site';
 import { TOPICS, topicNames } from '../topics';
 
 const articles = (await getCollection('articles')).sort((a, b) => +b.data.published - +a.data.published);
 const diary = (await getCollection('diary')).sort((a, b) => +b.data.published - +a.data.published).slice(0, 3);
+const latest = articles[0];
 const counts = Object.fromEntries(topicNames.map((n) => [n, articles.filter((a) => a.data.category === n).length]));
 
 const website = {
@@ -23,134 +25,139 @@ const website = {
 };
 ---
 <Base title={SITE.name} jsonLd={[website]}>
+  <!-- ヒーロー：左に大きな写真、右にロゴとひとこと -->
   <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <p class="badge">茶トラのテンとムギが暮らす、小さな惑星</p>
-        <h1><span class="h1-sub">北九州・小倉の保護猫施設</span>ねこの惑星</h1>
-        <p class="lead">ねこの惑星は、就労継続支援B型のメンバーと一緒に猫のお世話をしている保護猫施設です。殺処分ゼロを目指して、毎日の様子や猫との暮らしに役立つ情報を発信しています。</p>
-        <p class="actions">
-          <a class="btn" href={u('/cats/')}>テンとムギを見る</a>
-          <a class="btn-ghost" href={u('/join/')}>就労支援施設をお探しの方へ</a>
-        </p>
-      </div>
-      <div class="hero-art">
-        <MugiPlanet />
-      </div>
+    <div class="hero-photo">
+      <Image src={PHOTOS.both.src} alt={PHOTOS.both.alt} widths={[640, 960, 1400]} sizes="(max-width: 860px) 100vw, 50vw" loading="eager" fetchpriority="high" />
+    </div>
+    <div class="hero-copy">
+      <img class="mark" src={u('/favicon.svg?v=ten')} alt="" width="72" height="72" />
+      <h1><span class="h1-sub">北九州・小倉の保護猫施設</span>ねこの惑星</h1>
+      <p class="tagline">猫と、<br />はたらく人と、<br />小さな惑星。</p>
+      <a class="scroll" href="#about-h">SCROLL</a>
     </div>
   </section>
+  {latest && (
+    <a class="news" href={u(`/articles/${latest.id}/`)}>
+      {latest.data.cover && <Image class="news-thumb" src={latest.data.cover} alt="" width={240} height={160} fit="cover" format="webp" />}
+      <span class="news-body"><span class="news-label">NEW</span>{latest.data.title}</span>
+    </a>
+  )}
 
-  <nav class="wrap topics" aria-label="記事のトピック">
-    <ul>
-      {topicNames.filter((n) => counts[n] > 0).map((n) => (
-        <li class={`tone-${TOPICS[n].tone}`}>
-          <a href={u(`/articles/topic/${TOPICS[n].slug}/`)}>
-            <TopicIcon icon={TOPICS[n].icon} size={40} />
-            <span>{n}<small>{counts[n]}記事</small></span>
-          </a>
-        </li>
-      ))}
+  <!-- コンセプト -->
+  <section class="narrow concept" aria-labelledby="about-h">
+    <img src={u('/favicon.svg?v=ten')} alt="" width="56" height="56" />
+    <h2 id="about-h">猫のお世話が、<br />誰かの仕事になる場所</h2>
+    <p>ねこの惑星は、就労継続支援B型事業所「ラシクラボ小倉」「ラシクラボ小倉鍛冶町」の利用者さんと職員が一緒に運営する保護猫施設です。<br />ごはんやトイレ掃除、遊び相手、SNSでの発信。<br />茶トラのテンとムギの毎日を、みんなで分け合っています。</p>
+    <a class="btn-ghost" href={u('/about/')}>ねこの惑星について</a>
+  </section>
+
+  <!-- コンテンツ紹介：色の帯から各ブロックへ -->
+  <section class="sec contents" aria-labelledby="contents-h">
+    <h2 id="contents-h" class="center">コンテンツ紹介</h2>
+    <ul class="bands">
+      <li class="tone-peach"><a href="#c-cats"><TopicIcon icon="heart" size={30} />テンとムギ</a></li>
+      <li class="tone-mint"><a href="#c-magazine"><TopicIcon icon="spark" size={30} />マガジン</a></li>
+      <li class="tone-lilac"><a href="#c-diary"><TopicIcon icon="bowl" size={30} />日記</a></li>
+      <li class="tone-sky"><a href="#c-join"><TopicIcon icon="house" size={30} />利用者募集</a></li>
     </ul>
-  </nav>
 
-  <section class="wrap sec" aria-labelledby="cats-h">
-    <div class="sec-head">
-      <div><h2 id="cats-h">この惑星の住人</h2><p>どちらも茶トラのオス。性格はぜんぜん違います。</p></div>
-      <a class="more" href={u('/cats/')}>プロフィールを見る</a>
-    </div>
-    <div class="cats">
-      <a class="cat tone-peach" href={u('/cats/#ten')}>
-        <Image class="face" src={PHOTOS.tenFace.src} alt="" width={180} height={180} fit="cover" position="attention" format="webp" />
-        <span class="cat-body"><span class="cat-name">テン</span><span>TikTokライブの常連。施設の看板猫です。</span></span>
-      </a>
-      <a class="cat tone-mint" href={u('/cats/#mugi')}>
-        <Image class="face" src={PHOTOS.mugiFace.src} alt="" width={180} height={180} fit="cover" position="attention" format="webp" />
-        <span class="cat-body"><span class="cat-name">ムギ</span><span>新しいおもちゃには全力で飛びつくタイプ。</span></span>
-      </a>
-      <a class="cat tone-lilac follow" href={SITE.sns[0].url}>
-        <span class="cat-body"><span class="cat-name small">TikTokで毎日更新</span><span>フォロワー3,000人超え。2匹の動画を見る</span></span>
-      </a>
+    <div class="wrap blocks">
+      <article id="c-cats" class="block tone-peach">
+        <h3><TopicIcon icon="heart" size={40} /><span>ねこの惑星の<br />住人</span></h3>
+        <div class="ph"><Image src={GALLERY.ムギ[0].src} alt={GALLERY.ムギ[0].alt} widths={[480, 800]} sizes="(max-width: 860px) 100vw, 34rem" /></div>
+        <p>どちらも茶トラのオス。TikTokライブの常連で看板猫のテンと、新しいおもちゃには全力で飛びつくムギ。性格はぜんぜん違います。</p>
+        <a class="band-btn" href={u('/cats/')}>テンとムギのプロフィール</a>
+      </article>
+      <article id="c-magazine" class="block tone-mint">
+        <h3><TopicIcon icon="spark" size={40} /><span>ねこの惑星<br />マガジン</span></h3>
+        <div class="ph"><Image src={GALLERY.ムギ[1].src} alt={GALLERY.ムギ[1].alt} widths={[480, 800]} sizes="(max-width: 860px) 100vw, 34rem" /></div>
+        <p>保護猫を迎える準備、毎日の暮らし、猫の雑学、北九州の地域情報。調べた根拠と、テンとムギとの暮らしから書いています。月・水・金に更新。</p>
+        <a class="band-btn" href={u('/articles/')}>マガジンを読む</a>
+      </article>
+      <article id="c-diary" class="block tone-lilac">
+        <h3><TopicIcon icon="bowl" size={40} /><span>テン・ムギ<br />日記</span></h3>
+        <div class="ph"><Image src={GALLERY.テン[0].src} alt={GALLERY.テン[0].alt} widths={[480, 800]} sizes="(max-width: 860px) 100vw, 34rem" /></div>
+        <p>施設での2匹の毎日を、ゆるく記録しています。{diary[0] && <>最新は「<a href={u(`/diary/${diary[0].id}/`)}>{diary[0].data.title}</a>」（{formatDate(diary[0].data.published)}）。</>}</p>
+        <a class="band-btn" href={u('/diary/')}>日記を読む</a>
+      </article>
+      <article id="c-join" class="block tone-sky">
+        <h3><TopicIcon icon="house" size={40} /><span>就労支援施設を<br />お探しの方へ</span></h3>
+        <div class="ph"><Image src={GALLERY.ムギ[3].src} alt={GALLERY.ムギ[3].alt} widths={[480, 800]} sizes="(max-width: 860px) 100vw, 34rem" /></div>
+        <p>猫のお世話を、あなたの仕事に。未経験でも、職員と一緒に少しずつ。見学・体験はラシクラボ小倉鍛冶町で受け付けています。</p>
+        <a class="band-btn" href={u('/join/')}>利用者募集を見る</a>
+      </article>
     </div>
   </section>
 
+  <!-- 新着記事 -->
   <section class="wrap sec" aria-labelledby="art-h">
     <div class="sec-head">
-      <div><h2 id="art-h">ねこの惑星マガジン</h2><p>迎える準備から北九州の地域情報まで。</p></div>
-      <a class="more" href={u('/articles/')}>記事をすべて見る</a>
+      <h2 id="art-h">新着記事</h2>
+      <p>迎える準備から北九州の地域情報まで。</p>
     </div>
+    <TopicNav counts={counts} />
     <div class="grid">
       {articles.slice(0, 6).map((a) => <ArticleCard id={a.id} {...a.data} />)}
     </div>
+    <p class="center"><a class="more" href={u('/articles/')}>記事をすべて見る</a></p>
   </section>
 
-  <section class="wrap sec" aria-labelledby="diary-h">
+  <!-- ムギの3D -->
+  <section class="wrap sec play" aria-labelledby="play-h">
     <div class="sec-head">
-      <div><h2 id="diary-h">テン・ムギ日記</h2><p>施設での2匹の毎日を、ゆるく記録しています。</p></div>
-      <a class="more" href={u('/diary/')}>日記をすべて読む</a>
+      <h2 id="play-h">ムギをつついてみる</h2>
+      <p>クリックすると表情が変わります。</p>
     </div>
-    <ul class="diary">
-      {diary.map((d) => (
-        <li>
-          <time datetime={isoDate(d.data.published)}><span>{d.data.published.getMonth() + 1}/{d.data.published.getDate()}</span>{d.data.published.getFullYear()}</time>
-          <div><a href={u(`/diary/${d.id}/`)}>{d.data.title}</a><p>{d.data.description}</p></div>
-          {d.data.cover && <Image class="thumb" src={d.data.cover} alt="" width={140} height={140} fit="cover" position="attention" format="webp" />}
-        </li>
-      ))}
-    </ul>
-  </section>
-
-  <section class="wrap sec mission" aria-labelledby="mission-h">
-    <div>
-      <h2 id="mission-h">猫のお世話が、誰かの仕事になる場所</h2>
-      <p>ねこの惑星は、就労継続支援B型事業所「ラシクラボ小倉」「ラシクラボ小倉鍛冶町」の利用者さんと職員が一緒に運営しています。ごはんやトイレ掃除、遊び相手、SNSでの発信、手書きの「ねこわく新聞」づくり。猫たちの毎日を支える仕事を、みんなで分け合っています。</p>
-      <p class="actions">
-        <a class="btn" href={u('/join/')}>一緒に猫のお世話をしませんか</a>
-        <a class="btn-ghost" href={u('/about/')}>ねこの惑星について</a>
-      </p>
-    </div>
+    <div class="play-art"><MugiPlanet priority={false} /></div>
   </section>
 </Base>
 
 <style>
-  .hero { padding-block: clamp(2rem, 6vw, 4.5rem) 1rem; background: radial-gradient(60rem 30rem at 85% 20%, var(--lilac), transparent 60%), radial-gradient(40rem 26rem at 5% 90%, var(--peach), transparent 60%); }
-  .hero-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(1.5rem, 4vw, 3.5rem); }
-  .badge { display: inline-block; margin: 0 0 1rem; padding: .3rem .9rem; border-radius: 999px; background: var(--paper); border: 2px solid var(--line); font-size: .85rem; font-weight: 700; color: var(--ginger-ink); }
-  .hero h1 { font-size: clamp(2.6rem, 7vw, 4.4rem); line-height: 1.15; margin-bottom: 1rem; letter-spacing: .08em; }
-  .h1-sub { display: block; font-size: clamp(1rem, 1.8vw, 1.25rem); letter-spacing: .06em; color: var(--ink-soft); margin-bottom: .5rem; }
-  .lead { color: var(--ink-soft); max-width: 32em; }
-  .actions { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: 1.6rem; }
-  .hero-art { position: relative; }
+  /* ヒーロー */
+  .hero { display: grid; grid-template-columns: 1fr 1fr; min-height: min(86vh, 46rem); }
+  .hero-photo { position: relative; overflow: hidden; background: var(--wash); }
+  .hero-photo :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero-copy { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 3rem var(--gutter); position: relative; }
+  .mark { margin-bottom: 1.2rem; }
+  .hero h1 { font-size: clamp(2.2rem, 4.6vw, 3.4rem); line-height: 1.2; margin: 0 0 1.6rem; letter-spacing: .1em; }
+  .h1-sub { display: block; font-family: var(--font-body); font-size: .85rem; font-weight: 500; letter-spacing: .12em; color: var(--ink-soft); margin-bottom: .6rem; }
+  .tagline { font-family: var(--font-head); font-size: clamp(1.15rem, 2vw, 1.4rem); line-height: 1.75; letter-spacing: .12em; margin: 0; }
+  .scroll { position: absolute; bottom: 1.4rem; left: 50%; translate: -50% 0; font-size: .72rem; letter-spacing: .15em; color: var(--ink); text-decoration: none; padding-bottom: 1.4rem; }
+  .scroll::after { content: ''; position: absolute; left: 50%; bottom: 0; width: 1px; height: 1rem; background: var(--ink); }
 
-  .topics ul { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .8rem; }
-  .topics a { display: flex; align-items: center; gap: .7rem; padding: .7rem 1rem .7rem .7rem; border-radius: var(--r-md); background: var(--tone); color: var(--tone-deep); text-decoration: none; font-weight: 700; transition: transform .15s; }
-  .topics a:hover { transform: translateY(-2px); }
-  .topics span { display: flex; flex-direction: column; line-height: 1.35; }
-  .topics small { font-weight: 500; font-size: .78rem; }
+  .news { display: flex; align-items: stretch; gap: 1.2rem; background: var(--wash); color: var(--ink); text-decoration: none; width: 50%; min-height: 6rem; }
+  .news :global(.news-thumb) { flex: none; width: 9rem; height: auto; object-fit: cover; }
+  .news-body { display: flex; flex-direction: column; justify-content: center; padding: .9rem 1.2rem .9rem 0; font-size: .95rem; line-height: 1.7; }
+  .news:not(:has(.news-thumb)) .news-body { padding-left: 1.2rem; }
+  .news-label { font-size: .7rem; font-weight: 700; letter-spacing: .15em; color: var(--accent); }
+  .news:hover .news-body { text-decoration: underline; }
 
-  .cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
-  .cat { display: flex; align-items: center; gap: 1rem; padding: 1.3rem; border-radius: var(--r-md); background: var(--tone); color: var(--ink); text-decoration: none; transition: transform .15s; }
-  .cat:hover { transform: translateY(-3px); }
-  .cats :global(.face) { flex: none; width: 4.6rem; height: 4.6rem; object-fit: cover; border-radius: 50%; border: 3px solid var(--paper); box-shadow: 0 6px 14px -8px rgba(42, 51, 99, .5); }
-  .cat-body { display: flex; flex-direction: column; font-size: .9rem; line-height: 1.7; color: var(--ink-soft); }
-  .cat-name { font-family: var(--font-head); font-weight: 700; font-size: 1.6rem; color: var(--ink); line-height: 1.3; }
-  .cat-name.small { font-size: 1.15rem; }
-  .follow { border: 2px dashed var(--lilac-deep); background: var(--paper); }
+  /* コンセプト */
+  .concept { text-align: center; padding-top: clamp(4rem, 9vw, 7rem); }
+  .concept img { margin: 0 auto 1.2rem; }
+  .concept h2 { margin-bottom: 1.6rem; }
+  .concept p { line-height: 2.1; margin-bottom: 2.4rem; }
 
-  .diary { list-style: none; padding: 0; margin: 0; display: grid; gap: .8rem; }
-  .diary li { display: flex; gap: 1.2rem; align-items: center; padding: 1rem 1.2rem; background: var(--paper); border: 2px solid var(--line); border-radius: var(--r-md); position: relative; }
-  .diary li:hover { border-color: var(--ginger); }
-  .diary time { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 4.4rem; aspect-ratio: 1; border-radius: 50%; background: var(--ginger-soft); color: var(--ginger-ink); font-size: .72rem; line-height: 1.2; }
-  .diary time span { font-family: var(--font-head); font-weight: 700; font-size: 1.15rem; }
-  .diary a { color: var(--ink); text-decoration: none; font-weight: 700; }
-  .diary a::after { content: ''; position: absolute; inset: 0; }
-  .diary div { flex: 1; min-width: 0; }
-  @media (max-width: 560px) { .diary :global(.thumb) { display: none; } }
-  .diary :global(.thumb) { flex: none; width: 4.8rem; height: 4.8rem; object-fit: cover; border-radius: var(--r-md); }
-  .diary p { margin: .1rem 0 0; color: var(--ink-soft); font-size: .9rem; line-height: 1.7; }
+  /* コンテンツ紹介 */
+  .center { text-align: center; }
+  .contents > h2 { margin-bottom: 1.6rem; }
+  .bands { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); }
+  .bands a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3rem; min-height: 6.5rem; background: var(--tone-deep); color: #fff; --ti-stroke: var(--tone-deep); text-decoration: none; font-weight: 700; transition: filter .15s; }
+  .bands a::after { content: ''; width: .5rem; height: .5rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; rotate: 45deg; margin-top: .1rem; }
+  .bands a:hover { filter: brightness(.9); }
 
-  .mission { background: var(--mint); border-radius: var(--r-lg); padding: clamp(1.8rem, 5vw, 3.2rem); }
-  .mission > div { max-width: 40em; }
-  .mission h2 { margin-bottom: .8rem; }
+  .blocks { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 4vw, 3.5rem); margin-top: clamp(3rem, 7vw, 5rem); }
+  .block { scroll-margin-top: 6rem; display: flex; flex-direction: column; }
+  .block h3 { display: flex; flex-direction: column; align-items: center; gap: .5rem; text-align: center; color: var(--tone-deep); --ti-stroke: #fff; font-size: 1.15rem; line-height: 1.5; margin-bottom: 1.4rem; }
+  .block .ph { border: 1px solid var(--tone-deep); aspect-ratio: 16 / 9; overflow: hidden; }
+  .block .ph :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .block p { margin: 1.4rem 0 1.6rem; line-height: 2; flex: 1; }
+  .band-btn { display: block; text-align: center; padding: 1rem; background: var(--tone-deep); color: #fff; font-weight: 700; text-decoration: none; transition: filter .15s; }
+  .band-btn:hover { filter: brightness(.9); }
+
+  .sec .center { margin-top: 2.2rem; }
+  .play-art { width: min(20rem, 80%); margin: 0 auto; }
 
   .tone-peach { --tone: var(--peach); --tone-deep: var(--peach-deep); }
   .tone-mint { --tone: var(--mint); --tone-deep: var(--mint-deep); }
@@ -159,8 +166,12 @@ const website = {
   .tone-rose { --tone: var(--rose); --tone-deep: var(--rose-deep); }
 
   @media (max-width: 860px) {
-    .hero-grid { grid-template-columns: 1fr; }
-    .hero-art { order: -1; width: min(22rem, 86%); margin-inline: auto; }
-    .cats { grid-template-columns: 1fr; }
+    .hero { grid-template-columns: 1fr; min-height: 0; }
+    .hero-photo { aspect-ratio: 4 / 3; }
+    .hero-copy { padding: 2.5rem var(--gutter) 4.5rem; }
+    .news { width: 100%; }
+    .bands { grid-template-columns: 1fr 1fr; }
+    .blocks { grid-template-columns: 1fr; }
+    .concept p br { display: none; }
   }
 </style>

@@ -20,13 +20,13 @@ const t = TOPICS[category];
 </article>
 
 <style>
-  .card { position: relative; display: flex; flex-direction: column; gap: .6rem; padding: 1.4rem 1.4rem 1.5rem; background: var(--paper); border-radius: var(--r-md); border: 2px solid var(--line); transition: transform .15s, border-color .15s; }
-  .card:hover { transform: translateY(-3px); border-color: var(--tone-deep); }
+  .card { position: relative; display: flex; flex-direction: column; gap: .6rem; padding: 1.4rem 1.4rem 1.5rem; background: var(--paper); border-radius: var(--r-md); border: 1px solid var(--line); border-top: 4px solid var(--tone-deep); transition: border-color .15s; }
+  .card:hover { border-color: var(--tone-deep); }
   .card:focus-within { border-color: var(--tone-deep); }
   .has-cover { padding-top: 0; overflow: hidden; }
   .thumb { width: calc(100% + 2.8rem); max-width: none; margin: 0 -1.4rem .4rem; height: auto; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
   .top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; font-size: var(--fs-sm); }
-  .chip { display: inline-flex; align-items: center; gap: .35rem; padding: .15rem .7rem .15rem .25rem; border-radius: 999px; background: var(--tone); color: var(--tone-deep); font-weight: 700; }
+  .chip { display: inline-flex; align-items: center; gap: .35rem; padding: .15rem .7rem .15rem .25rem; background: var(--tone-deep); color: #fff; --ti-stroke: var(--tone-deep); font-weight: 700; }
   time { color: var(--ink-soft); }
   .h { margin: .2rem 0 0; font-size: 1.12rem; line-height: 1.6; }
   .h a { color: var(--ink); text-decoration: none; }
