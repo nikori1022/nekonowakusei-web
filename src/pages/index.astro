@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import MugiPlanet from '../components/MugiPlanet.astro';
 import { Image } from 'astro:assets';
-import { PHOTOS, GALLERY } from '../photos';
+import { GALLERY } from '../photos';
 import TopicNav from '../components/TopicNav.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import TopicIcon from '../components/TopicIcon.astro';
@@ -25,10 +25,10 @@ const website = {
 };
 ---
 <Base title={SITE.name} jsonLd={[website]}>
-  <!-- ヒーロー：左に大きな写真、右にロゴとひとこと -->
+  <!-- ヒーロー：右に回るムギの惑星、左にロゴとひとこと -->
   <section class="hero">
     <div class="hero-photo">
-      <div class="planet"><Image src={PHOTOS.both.src} alt={PHOTOS.both.alt} widths={[640, 960, 1400]} sizes="(max-width: 860px) 90vw, 40vw" loading="eager" fetchpriority="high" /></div>
+      <div class="planet"><MugiPlanet /></div>
     </div>
     <div class="hero-copy">
       <img class="mark" src={u('/favicon.svg?v=ten')} alt="" width="72" height="72" />
@@ -102,15 +102,6 @@ const website = {
     </div>
     <p class="center"><a class="more" href={u('/articles/')}>記事をすべて見る</a></p>
   </section>
-
-  <!-- ムギの3D -->
-  <section class="wrap sec play" aria-labelledby="play-h">
-    <div class="sec-head">
-      <h2 id="play-h">ムギをつついてみる</h2>
-      <p>クリックすると表情が変わります。</p>
-    </div>
-    <div class="play-art"><MugiPlanet priority={false} /></div>
-  </section>
 </Base>
 
 <style>
@@ -119,9 +110,11 @@ const website = {
   .hero-photo { grid-area: photo; position: relative; padding: 2.5rem 1rem; }
   /* 写真を惑星に見立てて丸く切り、点線の軌道と小さな月を回す */
   .hero-photo::before { content: ''; position: absolute; inset: 6% -2%; border: 2px dashed var(--ginger); border-radius: 50%; rotate: -12deg; }
-  .hero-photo::after { content: ''; position: absolute; top: 10%; right: 6%; width: 2.2rem; aspect-ratio: 1; border-radius: 50%; background: var(--sky-deep); }
-  .planet { position: relative; width: min(100%, 32rem); aspect-ratio: 1; margin-inline: auto; border-radius: 50%; overflow: hidden; border: 8px solid var(--paper); outline: 3px solid var(--ginger); }
-  .planet :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+  .hero-photo::after { content: ''; position: absolute; bottom: 12%; left: 6%; width: 2.2rem; aspect-ratio: 1; border-radius: 50%; background: var(--sky-deep); }
+  /* ムギの惑星（宇宙の丸窓）に、写真のときと同じ白フチとオレンジの線をつける */
+  .planet { position: relative; width: min(100%, 32rem); margin-inline: auto; }
+  .planet :global(.pick) { right: 0; }
+  .planet :global(.space) { border: 8px solid var(--paper); outline: 3px solid var(--ginger); }
   .hero-copy { grid-area: copy; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; text-align: left; padding: 3rem 0; position: relative; }
   .mark { margin-bottom: 1.2rem; }
   .hero h1 { font-size: clamp(2.2rem, 4.6vw, 3.4rem); line-height: 1.2; margin: 0 0 1.6rem; letter-spacing: .1em; }
