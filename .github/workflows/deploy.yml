@@ -23,16 +23,14 @@ jobs:
       BASE_PATH: ${{ vars.BASE_PATH || '/' }}
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm run build
-      - run: npm run check:seo
+      # 2026-12-18 サイト閉鎖：中身を空にして公開（全ページ404）。再開はこのコミットを revert
+      - run: |
+          mkdir -p closed
+          printf 'User-agent: *\nDisallow: /\n' > closed/robots.txt
+          printf '<!doctype html><meta name="robots" content="noindex"><title>404</title>\n' > closed/404.html
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: closed
 
   deploy:
     needs: build
